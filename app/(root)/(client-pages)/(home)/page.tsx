@@ -10,8 +10,8 @@ import CTA from "@/components/pages/flower-page/cta/cta";
 
 export default function Home() {
   return (
-    <div className="">
-      <ServiceNotice />
+    <div>
+      {/* <ServiceNotice /> */}
       <Hero />
       <BenifitsForMainPage />
       {/* <AboutForMainPage /> */}

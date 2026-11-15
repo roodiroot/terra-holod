@@ -46,25 +46,36 @@ const CardItem: React.FC<CardItemProps> = ({
       </div>
       <div className="flex min-w-0 flex-1 flex-col px-2.5 pb-3 pt-2 sm:px-5 sm:pb-5 sm:pt-3">
         <p className="text-[9px] sm:text-[11px] font-medium uppercase leading-3 sm:leading-4 tracking-[0.04em] sm:tracking-[0.12em] text-gray-500">
-          {categoryLabel ?? (application === "X-series" ? "X-Series · универсальные" : "Холодильные сплит-системы")}
+          {categoryLabel ??
+            (application === "X-series" ? "X-Series · универсальные" : "Холодильные сплит-системы")}
         </p>
         <h2 className="mt-2 break-words text-sm sm:text-xl font-semibold leading-tight tracking-tight">
-          <Link className="rounded-sm transition-colors hover:text-[--accent] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[--accent]" href={`/catalog/${slug}`}>
+          <Link
+            className="rounded-sm transition-colors hover:text-[--accent] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[--accent]"
+            href={`/catalog/${slug}`}
+          >
             {title}
           </Link>
         </h2>
         <dl className="mb-4 mt-3 space-y-2 text-[11px] leading-4 sm:mb-6 sm:mt-5 sm:space-y-2.5 sm:text-[13px] sm:leading-5">
           {specifications.map(({ label, value }) => (
-            <div key={label} className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-3">
+            <div
+              key={label}
+              className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-3"
+            >
               <dt className="min-w-0 break-words text-gray-500">{label}</dt>
-              <dd className="min-w-0 break-words sm:shrink-0 sm:text-right font-medium text-[--primary]">{value}</dd>
+              <dd className="min-w-0 break-words sm:shrink-0 sm:text-right font-medium text-[--primary]">
+                {value}
+              </dd>
             </div>
           ))}
           {volums?.some(Boolean) && (
             <div className="border-t border-black/[0.05] pt-2.5">
               <dt className="text-gray-500">Объём камеры</dt>
               <dd className="mt-1 flex flex-wrap gap-x-3 gap-y-1 font-medium text-[--primary]">
-                {volums.filter(Boolean).map((volume, index) => <span key={`${volume}-${index}`}>{volume}</span>)}
+                {volums.filter(Boolean).map((volume, index) => (
+                  <span key={`${volume}-${index}`}>{volume}</span>
+                ))}
               </dd>
             </div>
           )}

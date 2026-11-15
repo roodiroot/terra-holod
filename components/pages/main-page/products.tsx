@@ -26,6 +26,7 @@ const ProductsForMainPage = async () => {
                 title={i.title}
                 cooling_capacity={i?.productsFields?.cooling_capacity}
                 volumeOfRefrigerator={i?.productsFields?.volumeOfRefrigerator}
+                volums={[i.productsFields.volume1, i.productsFields.volume2, i.productsFields.volume3]}
                 voltage={i.productsFields.voltage}
                 img={i.productsFields.img?.node?.sourceUrl}
                 images={i.productsFields.previewImages ?? i.productsFields.images}
