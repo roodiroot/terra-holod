@@ -1,14 +1,14 @@
 import { getAllProducts } from "@/lib/wp-api";
 
-import { getAllDocumentByTitle } from "@/data/wp-api/documents-api";
-import { DownloadIcon } from "lucide-react";
+// import { getAllDocumentByTitle } from "@/data/wp-api/documents-api";
+// import { DownloadIcon } from "lucide-react";
 import CardItem from "./card-item";
 
 const ProductFlowers = async () => {
   const products = await getAllProducts({
     application: "Общие",
   });
-  const doc = await getAllDocumentByTitle("Сплит-системы Terraholod от июля 25 г.");
+  // const doc = await getAllDocumentByTitle("Сплит-системы Terraholod от июля 25 г.");
 
   return (
     <>

@@ -9,6 +9,11 @@ const nextConfig = {
             pathname: '/**',
           },
           {
+            protocol: 'https',
+            hostname: 'admin.devterraholod.ru',
+            pathname: '/**',
+          },
+          {
             protocol: 'http',
             hostname: 'igusev0d.beget.tech',
             port: '',

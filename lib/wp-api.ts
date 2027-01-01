@@ -85,6 +85,7 @@ export async function getAllProducts({
 
   if (application) {
     data = filterProductsByName(response.products.nodes, application);
+    console.log(data.length);
   }
   if (limit) {
     data = data.slice(0, limit);

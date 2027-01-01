@@ -10,7 +10,7 @@ export function cn(...inputs: ClassValue[]) {
 
 export function filterProductsByName(
   arrayOfProductsFields: Products[],
-  targetName: string
+  targetName: string,
 ): Products[] {
   // Проверяем, что входные данные - массив
   if (!Array.isArray(arrayOfProductsFields)) {
@@ -21,8 +21,12 @@ export function filterProductsByName(
   return arrayOfProductsFields.filter((product) => {
     // Проверяем, что структура объекта корректна
     const nodes = product?.productsFields.application.nodes;
+
     return (
-      Array.isArray(nodes) && nodes.some((node) => node.name === targetName)
+      Array.isArray(nodes) &&
+      nodes.some((node) => {
+        return node.name === targetName;
+      })
     );
   });
 }
